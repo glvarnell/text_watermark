@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Text Watermark</title>
+  </head>
+  <body>
+    <main>
+      <h1>Text Watermark</h1>
+      <p class="sub">Hide a message in text using zero-width characters or look-alike spaces.</p>
+
+      <section>
+        <h2>Create watermark</h2>
+        <form id="embed-form">
+          <label>
+            Original text
+            <textarea name="cover" rows="6" required placeholder="Paste the text to watermark…">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</textarea>
+          </label>
+          <label>
+            Watermark message
+            <input name="message" required placeholder="e.g. © Gary 2026" />
+          </label>
+          <fieldset>
+            <legend>Method</legend>
+            <label class="inline">
+              <input type="radio" name="method" value="zero-width" checked />
+              Zero-width characters
+              <small class="desc">
+                Inserts a hidden block of invisible characters near the start of the text. Fits a
+                message of any length in any text, but tools that remove invisible characters erase
+                it completely.
+              </small>
+            </label>
+            <label class="inline">
+              <input type="radio" name="method" value="whitespace" />
+              Whitespace
+              <small class="desc">
+                Each space holds one bit: a normal space or a non-breaking space. Changes no visible
+                characters, but needs about 8 words of text per character of message, and text
+                cleanup that normalizes spaces removes it.
+              </small>
+            </label>
+            <label class="inline">
+              <input type="radio" name="method" value="homoglyph" />
+              Homoglyphs
+              <small class="desc">
+                Swaps Latin letters such as a, e, o and p for identical-looking Cyrillic or Greek
+                letters, one bit per letter. Holds about twice as much as whitespace and survives
+                Unicode normalization, but swapped words won't match in search or spell check.
+              </small>
+            </label>
+            <label class="inline">
+              <input type="radio" name="method" value="homoglyph+whitespace" />
+              Homoglyphs + whitespace
+              <small class="desc">
+                Uses both look-alike letters and spaces together for the most capacity outside
+                zero-width, roughly 3 bits per word. Has the limitations of both methods.
+              </small>
+            </label>
+          </fieldset>
+          <button type="submit">Embed</button>
+        </form>
+        <p id="embed-status" class="status"></p>
+        <label>
+          Watermarked text
+          <textarea id="embed-output" rows="6" readonly></textarea>
+        </label>
+        <button id="copy-btn" type="button">Copy</button>
+        <details>
+          <summary>Show hidden characters</summary>
+          <pre id="embed-visual"></pre>
+        </details>
+      </section>
+
+      <section>
+        <h2>Read watermark</h2>
+        <form id="extract-form">
+          <label>
+            Text to inspect
+            <textarea name="text" rows="6" required placeholder="Paste possibly watermarked text…"></textarea>
+          </label>
+          <button type="submit">Read</button>
+          <button id="strip-btn" type="button">Strip watermark</button>
+        </form>
+        <p id="extract-status" class="status"></p>
+        <pre id="extract-output"></pre>
+      </section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

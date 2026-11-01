@@ -19,6 +19,9 @@
   --font-display: 'Bricolage Grotesque', 'Atkinson Hyperlegible Next', system-ui, sans-serif;
   --font-mono: 'Atkinson Hyperlegible Mono', ui-monospace, monospace;
 
+  /* Keep the 28px spacing in sync with RULE_SPACING in main.ts. */
+  --ruled: repeating-linear-gradient(180deg, transparent 0 27px, color-mix(in srgb, var(--line) 25%, transparent) 27px 28px);
+
   font-family: var(--font-body);
   font-size: 1.0625rem;
   line-height: 1.55;
@@ -38,6 +41,7 @@
 
 .theme-toggle {
   position: absolute;
+  z-index: 1;
   top: 1.25rem;
   right: 1.25rem;
   margin: 0;
@@ -67,8 +71,7 @@ html {
 body {
   margin: 0;
   padding: clamp(2rem, 6vw, 4.5rem) 1.25rem 4rem;
-  background-image:
-    repeating-linear-gradient(0deg, transparent 0 27px, color-mix(in srgb, var(--line) 25%, transparent) 27px 28px);
+  background-image: var(--ruled);
 }
 
 main {
@@ -87,11 +90,12 @@ h1 {
   letter-spacing: -0.03em;
   color: var(--ink);
   width: fit-content;
-  padding: 0.15em 0.2em;
-  margin: -0.15em -0.2em;
+  padding: 0.4em 1.25rem;
+  margin: -0.4em -1.25rem;
 }
 
 h1.rippling {
+  background: var(--ruled) var(--paper);
   filter: url(#ripple);
 }
 
@@ -102,6 +106,7 @@ h1.rippling {
 }
 
 .sub {
+  position: relative;
   max-width: 34rem;
   margin: 1rem 0 2.5rem;
   font-size: 1.125rem;

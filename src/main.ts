@@ -35,7 +35,14 @@ themeBtn.addEventListener('click', () => {
 systemDark.addEventListener('change', renderThemeBtn);
 renderThemeBtn();
 
-attachRipple($<HTMLHeadingElement>('#title'), document.querySelector<SVGFEImageElement>('#ripple-map')!);
+const RULE_SPACING = 28;
+const title = $<HTMLHeadingElement>('#title');
+
+title.addEventListener('pointerenter', () => {
+  const top = title.getBoundingClientRect().top + scrollY;
+  title.style.backgroundPositionY = `${-(top % RULE_SPACING)}px`;
+});
+attachRipple(title, document.querySelector<SVGFEImageElement>('#ripple-map')!);
 
 const tabs = [...document.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
 

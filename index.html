@@ -13,7 +13,14 @@
   <body>
     <button id="theme-btn" class="theme-toggle" type="button">Dark mode</button>
     <main>
-      <h1>Text Watermark</h1>
+      <h1 id="title">Text Watermark</h1>
+      <svg class="filters" aria-hidden="true">
+        <filter id="ripple" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+          <feImage id="ripple-map" x="0" y="0" preserveAspectRatio="none" result="waves" />
+          <feGaussianBlur in="waves" stdDeviation="3" result="smooth" />
+          <feDisplacementMap in="SourceGraphic" in2="smooth" scale="30" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      </svg>
       <p class="sub">Hide a message in text using zero-width characters or look-alike spaces.</p>
 
       <div class="tabs" role="tablist" aria-label="Mode">

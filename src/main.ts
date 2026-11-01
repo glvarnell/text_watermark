@@ -1,5 +1,6 @@
 import './style.css';
 import { embed, extract, visualize, type Method } from './watermark.ts';
+import { attachRipple } from './ripple.ts';
 
 const $ = <T extends HTMLElement>(sel: string) => document.querySelector<T>(sel)!;
 
@@ -33,6 +34,8 @@ themeBtn.addEventListener('click', () => {
 });
 systemDark.addEventListener('change', renderThemeBtn);
 renderThemeBtn();
+
+attachRipple($<HTMLHeadingElement>('#title'), document.querySelector<SVGFEImageElement>('#ripple-map')!);
 
 const tabs = [...document.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
 

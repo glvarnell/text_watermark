@@ -1,6 +1,6 @@
 # Text Watermark
 
-A small browser app that hides a short message inside ordinary text without visibly changing it. You can embed a watermark, read one back from pasted text, or strip it out. Everything runs locally in the browser.
+A small browser app that hides a short message inside ordinary text without visibly changing it. You can embed a watermark or read one back from pasted text. Everything runs locally in the browser.
 
 ## Getting started
 

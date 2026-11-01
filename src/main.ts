@@ -1,5 +1,5 @@
 import './style.css';
-import { embed, extract, strip, visualize, type Method } from './watermark.ts';
+import { embed, extract, visualize, type Method } from './watermark.ts';
 
 const $ = <T extends HTMLElement>(sel: string) => document.querySelector<T>(sel)!;
 
@@ -12,6 +12,55 @@ const extractForm = $<HTMLFormElement>('#extract-form');
 const extractInput = extractForm.elements.namedItem('text') as HTMLTextAreaElement;
 const extractOutput = $<HTMLPreElement>('#extract-output');
 const extractStatus = $<HTMLParagraphElement>('#extract-status');
+
+const themeBtn = $<HTMLButtonElement>('#theme-btn');
+const systemDark = matchMedia('(prefers-color-scheme: dark)');
+
+const isDark = () =>
+  document.documentElement.dataset.theme
+    ? document.documentElement.dataset.theme === 'dark'
+    : systemDark.matches;
+
+function renderThemeBtn() {
+  themeBtn.textContent = isDark() ? 'Light mode' : 'Dark mode';
+}
+
+themeBtn.addEventListener('click', () => {
+  const theme = isDark() ? 'light' : 'dark';
+  document.documentElement.dataset.theme = theme;
+  localStorage.setItem('theme', theme);
+  renderThemeBtn();
+});
+systemDark.addEventListener('change', renderThemeBtn);
+renderThemeBtn();
+
+const tabs = [...document.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+
+function selectTab(tab: HTMLButtonElement) {
+  for (const t of tabs) {
+    const selected = t === tab;
+    t.setAttribute('aria-selected', String(selected));
+    t.tabIndex = selected ? 0 : -1;
+    document.getElementById(t.getAttribute('aria-controls')!)!.hidden = !selected;
+  }
+}
+
+for (const tab of tabs) {
+  tab.addEventListener('click', () => selectTab(tab));
+  tab.addEventListener('keydown', e => {
+    const i = tabs.indexOf(tab);
+    const next = {
+      ArrowRight: tabs[(i + 1) % tabs.length],
+      ArrowLeft: tabs[(i - 1 + tabs.length) % tabs.length],
+      Home: tabs[0],
+      End: tabs[tabs.length - 1],
+    }[e.key];
+    if (!next) return;
+    e.preventDefault();
+    selectTab(next);
+    next.focus();
+  });
+}
 
 function setStatus(el: HTMLElement, text: string, ok: boolean) {
   el.textContent = text;
@@ -53,10 +102,4 @@ extractForm.addEventListener('submit', e => {
   }
   extractOutput.textContent = results.map(r => `[${r.method}] ${r.message}`).join('\n');
   setStatus(extractStatus, `Found ${results.length} watermark(s).`, true);
-});
-
-$<HTMLButtonElement>('#strip-btn').addEventListener('click', () => {
-  extractInput.value = strip(extractInput.value);
-  extractOutput.textContent = '';
-  setStatus(extractStatus, 'Removed zero-width characters, non-breaking spaces and look-alike letters.', true);
 });

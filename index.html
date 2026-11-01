@@ -5,14 +5,27 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Text Watermark</title>
+    <script>
+      const savedTheme = localStorage.getItem('theme');
+      if (savedTheme) document.documentElement.dataset.theme = savedTheme;
+    </script>
   </head>
   <body>
+    <button id="theme-btn" class="theme-toggle" type="button">Dark mode</button>
     <main>
       <h1>Text Watermark</h1>
       <p class="sub">Hide a message in text using zero-width characters or look-alike spaces.</p>
 
-      <section>
-        <h2>Create watermark</h2>
+      <div class="tabs" role="tablist" aria-label="Mode">
+        <button id="tab-create" role="tab" type="button" aria-selected="true" aria-controls="panel-create">
+          Create watermark
+        </button>
+        <button id="tab-read" role="tab" type="button" aria-selected="false" aria-controls="panel-read" tabindex="-1">
+          Read watermark
+        </button>
+      </div>
+
+      <section id="panel-create" role="tabpanel" aria-labelledby="tab-create">
         <form id="embed-form">
           <label>
             Original text
@@ -74,16 +87,13 @@
         </details>
       </section>
 
-      <section>
-        <h2>Read watermark</h2>
+      <section id="panel-read" role="tabpanel" aria-labelledby="tab-read" hidden>
         <form id="extract-form">
           <label>
             Text to inspect
             <textarea name="text" rows="6" required placeholder="Paste possibly watermarked text…"></textarea>
           </label>
-          <button type="submit">Read</button>
-          <button id="strip-btn" type="button">Strip watermark</button>
-        </form>
+          <button type="submit">Read</button>        </form>
         <p id="extract-status" class="status"></p>
         <pre id="extract-output"></pre>
       </section>

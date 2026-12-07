@@ -11,7 +11,30 @@ npm install
 npm run dev       # start the dev server
 npm run build     # type-check and build to dist/
 npm run preview   # serve the production build
+npm test          # build the library and run its tests
 ```
+
+## Using it as a library
+
+The watermark code has no dependencies and works in browsers, Node 18+, Deno and Bun. Install it from GitHub; the library is built automatically on install:
+
+```bash
+npm install github:glvarnell/text_watermark
+```
+
+```ts
+import { embed, extract, strip, capacity, type Method } from 'text-watermark';
+
+const marked = embed(text, '© Gary 2026', 'homoglyph');
+extract(marked); // [{ method: 'homoglyph', message: '© Gary 2026' }]
+strip(marked); // the original text with every mark removed
+capacity(text, 'whitespace'); // how many bytes of message the text can hold
+```
+
+- `embed(text, message, method)` returns the watermarked text. It throws if the text is too short for the message; check `capacity` first to avoid that.
+- `extract(text)` tries every method and returns each message it finds, or an empty array.
+- `embed` strips any existing marks first, so it also turns non-breaking spaces into normal spaces and converts look-alike letters in Latin words back to Latin.
+- `visualize(text)` shows the hidden characters, for debugging.
 
 ## Methods
 
@@ -37,4 +60,11 @@ Homoglyphs are only used in words that also contain a Latin letter with no look-
 - `index.html`: page markup and the embed/read forms
 - `src/watermark.ts`: encoding, extraction, stripping and capacity logic
 - `src/main.ts`: wires the forms to the watermark functions
+- `src/ripple.ts`: the water ripple effect on the title
 - `src/style.css`: styles
+- `test/watermark.test.ts`: library tests, run against the built package
+- `tsconfig.lib.json`: builds `src/watermark.ts` into `lib/` for use as a library
+
+## License
+
+[MIT](LICENSE)

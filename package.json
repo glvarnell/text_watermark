@@ -1,11 +1,25 @@
 {
-  "name": "vite_watermark_ts",
+  "name": "text-watermark",
   "private": true,
   "version": "0.1.0",
+  "license": "MIT",
   "type": "module",
+  "exports": {
+    ".": {
+      "types": "./lib/watermark.d.ts",
+      "default": "./lib/watermark.js"
+    }
+  },
+  "types": "./lib/watermark.d.ts",
+  "files": [
+    "lib"
+  ],
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
+    "build:lib": "tsc -p tsconfig.lib.json",
+    "prepare": "npm run build:lib",
+    "test": "npm run build:lib && node --test test/watermark.test.ts",
     "preview": "vite preview"
   },
   "devDependencies": {
